@@ -1,0 +1,40 @@
+:root {
+  --bg: #ffffff; --surface: #f6f3ff; --fg: #1d1846; --muted: #5b5675; --accent: #7c3aed; --line: #e7e3f3;
+  --hero-a: #7c3aed; --hero-b: #db2777;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --bg: #0f0c29; --surface: #1a1640; --fg: #f3f0ff; --muted: #b7b0d6; --accent: #c4a5ff; --line: #2a2550; }
+}
+:root[data-theme="dark"] { --bg: #0f0c29; --surface: #1a1640; --fg: #f3f0ff; --muted: #b7b0d6; --accent: #c4a5ff; --line: #2a2550; }
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+a { color: var(--accent); }
+.wrap { max-width: 760px; margin: 0 auto; padding: 0 16px; }
+header.top { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 0; }
+header.top .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.15rem; color: var(--fg); text-decoration: none; }
+header.top .brand img { width: 32px; height: 32px; border-radius: 8px; }
+header.top nav a { margin-left: 14px; font-size: 0.95rem; }
+h1 { font-size: 1.9rem; line-height: 1.2; margin: 8px 0 4px; }
+h2 { font-size: 1.15rem; margin: 28px 0 6px; }
+.muted { color: var(--muted); }
+hr { border: 0; border-top: 1px solid var(--line); margin: 48px 0; }
+footer { padding: 32px 0 48px; color: var(--muted); font-size: 0.9rem; }
+
+.hero { background: linear-gradient(135deg, var(--hero-a), var(--hero-b)); color: #fff; }
+.hero .wrap { display: flex; align-items: center; gap: 24px; padding: 48px 16px; }
+.hero img.icon { width: 112px; height: 112px; border-radius: 26px; flex: none; box-shadow: 0 10px 30px rgba(0,0,0,.25); }
+.hero h1 { font-size: 2.6rem; margin: 0; }
+.hero p { margin: 6px 0 0; font-size: 1.15rem; color: #f5ecff; }
+.badge { display: inline-block; margin-top: 14px; padding: 6px 12px; border-radius: 999px; background: rgba(255,255,255,.18); font-size: .9rem; }
+.shots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 32px 0; }
+.shots img { width: 100%; height: auto; border-radius: 16px; display: block; }
+.features { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; padding: 0; list-style: none; }
+.features li { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; }
+.features b { display: block; }
+@media (max-width: 560px) {
+  .hero .wrap { flex-direction: column; text-align: center; padding: 36px 16px; }
+  .hero h1 { font-size: 2.1rem; }
+  .features { grid-template-columns: 1fr; }
+  .shots { gap: 8px; }
+}
